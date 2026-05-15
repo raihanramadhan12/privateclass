@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universitas Nusa Bangsa</title>
+    <style>
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+
+        /* NAVIGATION */
+        header {
+            background-color: #0B3C5D;
+            color: white;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #F5A623;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #F5A623;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(rgba(11, 60, 93, 0.8), rgba(11, 60, 93, 0.8)), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            max-width: 600px;
+        }
+
+        .btn {
+            background-color: #F5A623;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #e09216;
+            transform: translateY(-2px);
+        }
+
+        /* CONTAINER SECION */
+        section {
+            padding: 60px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: #0B3C5D;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background-color: #F5A623;
+            display: block;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* FAKULTAS & FASILITAS CARDS */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            height: 180px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            margin-bottom: 10px;
+            color: #0B3C5D;
+        }
+
+        /* FORM PENDAFTARAN */
+        .admission {
+            background-color: #f0f4f8;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #0B3C5D;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul li {
+                margin: 0 10px;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>UNUSA<span>.ID</span></h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#about">Fakultas</a></li>
+                <li><a href="#facilities">Fasilitas</a></li>
+                <li><a href="#register">Pendaftaran</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h2>Membangun Generasi Unggul</h2>
+        <p>Bergabunglah bersama Universitas Nusa Bangsa untuk meraih masa depan gemilang dengan pendidikan berstandar internasional.</p>
+        <a href="#register" class="btn">Daftar Sekarang</a>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Fakultas Unggulan</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3');"></div>
+                <div class="card-content">
+                    <h3>Fakultas Ilmu Komputer</h3>
+                    <p>Membekali mahasiswa dengan keahlian rekayasa perangkat lunak, kecerdasan buatan, dan keamanan siber.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3');"></div>
+                <div class="card-content">
+                    <h3>Fakultas Ekonomi & Bisnis</h3>
+                    <p>Mencetak wirausahawan dan profesional bisnis handal di era digital global.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3');"></div>
+                <div class="card-content">
+                    <h3>Fakultas Teknik</h3>
+                    <p>Mengembangkan inovasi infrastruktur dan teknologi berkelanjutan untuk industri masa depan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="facilities" style="background-color: #ffffff;">
+        <h2 class="section-title">Fasilitas Kampus</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3');"></div>
+                <div class="card-content">
+                    <h3>Perpustakaan Modern</h3>
+                    <p>Akses ke jutaan buku fisik dan jurnal digital internasional dalam ruang baca yang nyaman.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1581092921461-eab62e97a780?ixlib=rb-4.0.3');"></div>
+                <div class="card-content">
+                    <h3>Laboratorium Canggih</h3>
+                    <p>Laboratorium praktikum dengan perangkat berspesifikasi tinggi untuk mendukung riset mahasiswa.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?ixlib=rb-4.0.3');"></div>
+                <div class="card-content">
+                    <h3>Pusat Kegiatan Olahraga</h3>
+                    <p>Fasilitas lapangan olahraga indoor dan outdoor untuk menjaga kebugaran dan menyalurkan bakat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="admission" id="register">
+        <h2 class="section-title">Formulir Pendaftaran</h2>
+        <div class="form-container">
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="fullName">Nama Lengkap</label>
+                    <input type="text" id="fullName" placeholder="Masukkan nama lengkap Anda" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Alamat Email</label>
+                    <input type="email" id="email" placeholder="contoh@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="faculty">Fakultas Pilihan</label>
+                    <select id="faculty" required>
+                        <option value="">-- Pilih Fakultas --</option>
+                        <option value="filkom">Fakultas Ilmu Komputer</option>
+                        <option value="feb">Fakultas Ekonomi & Bisnis</option>
+                        <option value="teknik">Fakultas Teknik</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Kirim Pendaftaran</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Universitas Nusa Bangsa. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Logika sederhana untuk form submit pendaftaran
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Mencegah reload halaman secara default
+            
+            const name = document.getElementById('fullName').value;
+            const facultySelect = document.getElementById('faculty');
+            const facultyText = facultySelect.options[facultySelect.selectedIndex].text;
+
+            alert(`Terima kasih, ${name}! Pendaftaran Anda di ${facultyText} telah kami terima. Kami akan segera menghubungi Anda melalui email.`);
+            
+            this.reset(); // Reset form setelah submit sukses
+        });
+    </script>
+</body>
+</html>
